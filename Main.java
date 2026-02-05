@@ -1,24 +1,44 @@
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter the name of Student...:");
+        String studentName=sc.nextLine();
+        System.out.println("enter the Roll number of Student...:");
+        int rollNumber= sc.nextInt();
 
-        List<Employee> list=new ArrayList<>();
-        list.add(new Employee(101L,"Bhaskar",30000.0));
-        list.add(new Employee(102L,"Chandra",28000.0));
-        list.add(new Employee(103L,"Sai",27000.0));
-        list.add(new Employee(104L,"Harsha",26000.0));
-        System.out.println();
+        int studentMarks[]=new int[5];
 
-        System.out.println("Employee Payroll details are shown below...");
-        System.out.println("================================================");
-        for(Employee emp: list){
-            emp.displayEmplayeeDetails();
-            System.out.println("================================================");
+        System.out.println("Enter the 5 subject marks of Student... ");
+
+        for(int i=0;i<studentMarks.length;i++){
+            int sub=i+1;
+          System.out.println("Enter subject "+sub+" : ");
+          studentMarks[i] =sc.nextInt();
+
         }
+        GetStudentResult(studentName,rollNumber,studentMarks);
+    }
+    public static void GetStudentResult(String name,int rollNum,int[] marks){
+      int totalMarks=0;
+      boolean statusFail=false;
+      for(int i=0;i< marks.length;i++){
+          totalMarks=totalMarks+marks[i];
+          if(marks[i]<35){
+          statusFail=true;
+          }
+      }
+
+      double averageMarks=totalMarks/5.0;
+      String sResult= statusFail ? "Fail" :"PASS";
+  System.out.println("==================================================================================");
+        System.out.println("Name          : "+name);
+        System.out.println("RollNumber    : "+rollNum);
+        System.out.println("Total Marks   : "+totalMarks);
+        System.out.println("Average Marks : "+averageMarks);
+        System.out.println("Result        : "+sResult);
     }
 }
